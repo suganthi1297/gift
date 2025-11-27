@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Themes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NAVBAR MAIN */
+    .navbar {
+        width: 100%;
+        background: #fff;
+        padding: 10px 40px;
+        position: relative;
+        /* Important! */
+        display: flex;
+        align-items: center;
+    }
+
+    /* LOGO LEFT */
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    /* Brand name text */
+    .brand {
+        font-size: 22px;
+        font-weight: bold;
+        display: block;
+    }
+
+    /* Vibey GifToy text under logo */
+    .tag {
+        font-size: 16px;
+        font-weight: 500;
+        color: #ff6600;
+        margin-top: -5px;
+        letter-spacing: 1px;
+    }
+
+
+
+    .logo img {
+        width: 100px;
+        height: 100px;
+        animation: blink 1.2s infinite ease-in-out;
+    }
+
+    /* BLINK ANIMATION */
+    @keyframes blink {
+        0% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.3;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    /* CENTER NAV LINKS */
+    .nav-links {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        list-style: none;
+        display: flex;
+        gap: 50px;
+        margin: 0;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #333;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .nav-links a:hover {
+        color: #ff6600;
+    }
+
+
+    /* SEARCH BAR */
+    .search-area {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px 0;
+        background: #fff;
+    }
+
+    .search-area input {
+        width: 350px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    .search-area button {
+        padding: 10px 16px;
+        border: none;
+        background: #ff6600;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .search-area button:hover {
+        background: #e65500;
+    }
+/* ICONS RIGHT SIDE */
+    .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 22px;
+    }
+
+    .nav-icons i {
+        cursor: pointer;
+    }
+
+    .nav-icons i:hover {
+        color: orange;
+    }
+
+    /* PROFILE PIC */
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        .nav-links {
+            display: none;
+        }
+    }
+    .container {
+        width: 90%;
+        margin: auto;
+        padding-top: 30px;
+        position:relative;
+    }
+
+    .main-title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 40px;
+    }
+
+    /* MAIN BLOG IMAGE ROW (3 images) */
+    .top-images {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+    }
+
+    .top-images img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+
+    /* BLOG TITLE LINK */
+    .blog-link {
+        color: #c89c00;
+        font-weight: bold;
+        display: block;
+        margin: 20px 0 5px 0;
+        font-size: 16px;
+    }
+
+    /* BLOG PARAGRAPH */
+    .blog-text {
+        width: 70%;
+        line-height: 1.4;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .read-more {
+        color: #c89c00;
+        font-weight: bold;
+        font-size: 14px;
+        margin-top: 5px;
+        display: inline-block;
+    }
+
+   .side-box {
+  width:150px;
+  height:150px;
+  background:#d4a600;
+  position:absolute;
+  right: calc(5% + 20px); /* adjust as needed */
+  top: 260px;             /* adjust vertical position */
+  border-radius:5px;
+}
+
+
+    /* SECOND ROW IMAGES */
+    .second-row {
+        margin-top: 50px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .second-row img {
+        width: 150px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    /* LAST IMAGE */
+    .last-image {
+        width: 160px;
+        display: block;
+        margin: 30px auto;
+    }
+    </style>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/Frame 427318985.png" alt="Logo">
+
+            <div class="logo-text">
+                <span class="tag">Vibey GifToy</span>
+            </div>
+        </div>
+
+        <!-- Center: Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Right: Icons -->
+        <div class="nav-icons">
+            <div class="dropdown">
+    <img src="images/Photo by Clem Onojeghuo.png" class="profile-img" id="profileMenu" data-bs-toggle="dropdown">
+
+    <ul class="dropdown-menu custom-menu" aria-labelledby="profileMenu">
+        <li><a class="dropdown-item" href="personal.html">Account Information</a></li>
+        <li><a class="dropdown-item" href="cart.html">My Order</a></li>
+        <li><a class="dropdown-item" href="track.html">Tracking Order</a></li>
+        <li><a class="dropdown-item" href="password.html">Password Manager</a></li>
+        <li><a class="dropdown-item" href="logout.html">Logout</a></li>
+    </ul>
+</div>
+
+            <a href="wishlist.html">
+    <i class="bi bi-heart"></i>
+</a>
+
+<a href="cart.html">
+    <i class="bi bi-cart"></i>
+</a>
+
+
+
+        </div>
+
+    </nav>
+    
+    <!-- Search Bar -->
+    <div class="search-area">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+    <div class="container">
+
+    <h2 class="main-title">Gifting Inspiration Blog</h2>
+
+    <!-- TOP 3 IMAGES -->
+    <div class="top-images">
+        <img src="images/image 59.png">
+        <img src="images/image 32.png">
+        <img src="images/image 60.png">
+         <!-- <img src="images/image 61.png"> -->
+    </div>
+
+    <!-- BLOG TITLE -->
+    <a class="blog-link">Ultimate Holiday Gift Guide 2025: 50+ Ideas for Everyone</a>
+
+    <!-- DESCRIPTION -->
+    <p class="blog-text">
+        The holiday season is here, and finding the perfect gift can feel overwhelming.
+        Whether you're shopping for family, friends, or colleagues, our comprehensive
+        guide has something special for everyone on your list.
+        Holiday GiftList Guide.
+    </p>
+
+    <a class="read-more">Read More →</a>
+
+    <!-- Yellow box -->
+    <div class="side-box"></div>
+
+    <!-- SECOND ROW IMAGES -->
+    <div class="second-row">
+        <img src="images/image 62.png">
+        <img src="images/image 11.png">
+    </div>
+
+    <!-- LAST IMAGE -->
+    <img class="last-image" src="images/image 38.png">
+
+</div>
+<footer class="footer">
+
+    <div class="footer-container">
+
+       <div class="footer-logo-box">
+    <img src="images/Frame 427318985.png" alt="Logo" class="footer-logo-img">
+    <h3 class="footer-logo-text">VibeyGifToy</h3>
+</div>
+
+
+        <!-- CUSTOMER SERVICE -->
+        <div class="footer-column">
+            <h4>Customer service</h4>
+            <a href="#">My Account</a>
+            <a href="#">Checkup</a>
+            <a href="#">FAQ</a>
+            <a href="#">Return</a>
+        </div>
+
+        <!-- COMPANY -->
+        <div class="footer-column">
+            <h4>Company</h4>
+            <a href="#">About us</a>
+            <a href="#">Blogs</a>
+            <a href="#">Contact us</a>
+            <a href="#">Career</a>
+        </div>
+
+        <!-- INFORMATION -->
+        <div class="footer-column">
+            <h4>Our information</h4>
+            <a href="#">Privacy</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Customer Feedback</a>
+        </div>
+
+        <!-- RIGHT CONTACT SECTION -->
+        <div class="footer-contact">
+            <p><strong>Mobile:</strong> 123-456-789</p>
+            <p><strong>Email_</strong> Vibeygif@gmail.com</p>
+            <p><strong>Address :</strong> 12,,north city-001</p>
+
+            <div class="footer-icons">
+                <i class="bi bi-whatsapp"></i>
+                <i class="bi bi-facebook"></i>
+                <i class="bi bi-instagram"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM COPY ROW -->
+    <div class="footer-bottom">
+        <p>© 2025 Giftoy. co. All rights reserved.</p>
+        <a href="#">Terms & Conditions</a> |
+        <a href="#">Privacy Policy</a>
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Themes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NAVBAR MAIN */
+    .navbar {
+        width: 100%;
+        background: #fff;
+        padding: 10px 40px;
+        position: relative;
+        /* Important! */
+        display: flex;
+        align-items: center;
+    }
+
+    /* LOGO LEFT */
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    /* Brand name text */
+    .brand {
+        font-size: 22px;
+        font-weight: bold;
+        display: block;
+    }
+
+    /* Vibey GifToy text under logo */
+    .tag {
+        font-size: 16px;
+        font-weight: 500;
+        color: #ff6600;
+        margin-top: -5px;
+        letter-spacing: 1px;
+    }
+
+
+
+    .logo img {
+        width: 100px;
+        height: 100px;
+        animation: blink 1.2s infinite ease-in-out;
+    }
+
+    /* BLINK ANIMATION */
+    @keyframes blink {
+        0% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.3;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    /* CENTER NAV LINKS */
+    .nav-links {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        list-style: none;
+        display: flex;
+        gap: 50px;
+        margin: 0;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #333;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .nav-links a:hover {
+        color: #ff6600;
+    }
+
+
+    /* SEARCH BAR */
+    .search-area {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px 0;
+        background: #fff;
+    }
+
+    .search-area input {
+        width: 350px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    .search-area button {
+        padding: 10px 16px;
+        border: none;
+        background: #ff6600;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .search-area button:hover {
+        background: #e65500;
+    }
+/* ICONS RIGHT SIDE */
+    .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 22px;
+    }
+
+    .nav-icons i {
+        cursor: pointer;
+    }
+
+    .nav-icons i:hover {
+        color: orange;
+    }
+
+    /* PROFILE PIC */
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        .nav-links {
+            display: none;
+        }
+    }
+     .container {
+        width: 90%;
+        margin: auto;
+        padding-top: 20px;
+    }
+
+    /* Title */
+    .gallery-title {
+        font-size: 26px;
+        font-weight: bold;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #c89c00;
+        margin-bottom: 40px;
+        font-size: 14px;
+    }
+
+    /* Grid Layout */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+        justify-items: center;
+    }
+
+    .gallery-item {
+        width: 160px;
+        text-align: center;
+    }
+
+    .gallery-item img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    /* Some items have rounded-rectangle shapes */
+    .rounded-rect {
+        width: 150px;
+        height: 180px;
+        border-radius: 25px;
+        object-fit: cover;
+    }
+
+    /* Item Title */
+    .item-title {
+        margin-top: 10px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .item-sub {
+        font-size: 12px;
+        color: #444;
+    }
+
+    .item-price {
+        font-size: 14px;
+        font-weight: bold;
+        color: #d40000;
+    }
+    </style>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/Frame 427318985.png" alt="Logo">
+
+            <div class="logo-text">
+                <span class="tag">Vibey GifToy</span>
+            </div>
+        </div>
+
+        <!-- Center: Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Right: Icons -->
+        <div class="nav-icons">
+            <div class="dropdown">
+    <img src="images/Photo by Clem Onojeghuo.png" class="profile-img" id="profileMenu" data-bs-toggle="dropdown">
+
+    <ul class="dropdown-menu custom-menu" aria-labelledby="profileMenu">
+        <li><a class="dropdown-item" href="personal.html">Account Information</a></li>
+        <li><a class="dropdown-item" href="cart.html">My Order</a></li>
+        <li><a class="dropdown-item" href="track.html">Tracking Order</a></li>
+        <li><a class="dropdown-item" href="password.html">Password Manager</a></li>
+        <li><a class="dropdown-item" href="logout.html">Logout</a></li>
+    </ul>
+</div>
+
+            <a href="wishlist.html">
+    <i class="bi bi-heart"></i>
+</a>
+
+<a href="cart.html">
+    <i class="bi bi-cart"></i>
+</a>
+
+
+
+        </div>
+
+    </nav>
+    
+    <!-- Search Bar -->
+    <div class="search-area">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+    <div class="container">
+
+    <h2 class="gallery-title text-center">Gift Gallery</h2>
+    <p class="subtitle text-center">Browse our curated collection of beautiful gifts and get inspired for your next special occasion</p>
+
+    <div class="gallery-grid">
+
+        <!-- 1 -->
+        <div class="gallery-item">
+            <img src="images/image 39.png" alt="">
+        </div>
+
+        <!-- 2 -->
+        <div class="gallery-item">
+            <img src="images/image 40.png" alt="">
+        </div>
+
+        <!-- 3 Long rectangle -->
+        <div class="gallery-item">
+            <img src="images/image 41.png" class="rounded-rect" alt="">
+            <p class="item-title">Tech Essentials</p>
+            <p class="item-sub">Latest gadgets and accessories</p>
+            <p class="item-price">From $45</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="gallery-item">
+            <img src="images/image 42.png" class="rounded-rect" alt="">
+            <p class="item-title">Custom Frames</p>
+            <p class="item-sub">Personalized memory keepers</p>
+            <p class="item-price">From $25</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="gallery-item">
+            <img src="images/image 43.png" class="rounded-rect" alt="">
+        </div>
+
+        <!-- 6 -->
+        <div class="gallery-item">
+            <img src="images/image 44.png" class="rounded-rect" alt="">
+            <p class="item-title">Gourmet Treats</p>
+            <p class="item-sub">Curated food & beverage gifts</p>
+            <p class="item-price">From $65</p>
+        </div>
+
+    </div>
+
+</div>
+<footer class="footer">
+
+    <div class="footer-container">
+
+       <div class="footer-logo-box">
+    <img src="images/Frame 427318985.png" alt="Logo" class="footer-logo-img">
+    <h3 class="footer-logo-text">VibeyGifToy</h3>
+</div>
+
+
+        <!-- CUSTOMER SERVICE -->
+        <div class="footer-column">
+            <h4>Customer service</h4>
+            <a href="#">My Account</a>
+            <a href="#">Checkup</a>
+            <a href="#">FAQ</a>
+            <a href="#">Return</a>
+        </div>
+
+        <!-- COMPANY -->
+        <div class="footer-column">
+            <h4>Company</h4>
+            <a href="#">About us</a>
+            <a href="#">Blogs</a>
+            <a href="#">Contact us</a>
+            <a href="#">Career</a>
+        </div>
+
+        <!-- INFORMATION -->
+        <div class="footer-column">
+            <h4>Our information</h4>
+            <a href="#">Privacy</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Customer Feedback</a>
+        </div>
+
+        <!-- RIGHT CONTACT SECTION -->
+        <div class="footer-contact">
+            <p><strong>Mobile:</strong> 123-456-789</p>
+            <p><strong>Email_</strong> Vibeygif@gmail.com</p>
+            <p><strong>Address :</strong> 12,,north city-001</p>
+
+            <div class="footer-icons">
+                <i class="bi bi-whatsapp"></i>
+                <i class="bi bi-facebook"></i>
+                <i class="bi bi-instagram"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM COPY ROW -->
+    <div class="footer-bottom">
+        <p>© 2025 Giftoy. co. All rights reserved.</p>
+        <a href="#">Terms & Conditions</a> |
+        <a href="#">Privacy Policy</a>
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Themes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NAVBAR MAIN */
+    .navbar {
+        width: 100%;
+        background: #fff;
+        padding: 10px 40px;
+        position: relative;
+        /* Important! */
+        display: flex;
+        align-items: center;
+    }
+
+    /* LOGO LEFT */
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    /* Brand name text */
+    .brand {
+        font-size: 22px;
+        font-weight: bold;
+        display: block;
+    }
+
+    /* Vibey GifToy text under logo */
+    .tag {
+        font-size: 16px;
+        font-weight: 500;
+        color: #ff6600;
+        margin-top: -5px;
+        letter-spacing: 1px;
+    }
+
+
+
+    .logo img {
+        width: 100px;
+        height: 100px;
+        animation: blink 1.2s infinite ease-in-out;
+    }
+
+    /* BLINK ANIMATION */
+    @keyframes blink {
+        0% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.3;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    /* CENTER NAV LINKS */
+    .nav-links {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        list-style: none;
+        display: flex;
+        gap: 50px;
+        margin: 0;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #333;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .nav-links a:hover {
+        color: #ff6600;
+    }
+
+
+    /* SEARCH BAR */
+    .search-area {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px 0;
+        background: #fff;
+    }
+
+    .search-area input {
+        width: 350px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    .search-area button {
+        padding: 10px 16px;
+        border: none;
+        background: #ff6600;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .search-area button:hover {
+        background: #e65500;
+    }
+
+    .three-images-section {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .three-images-section .image-box {
+        width: 33%;
+    }
+
+    .three-images-section .image-box img {
+        width: 100%;
+        height: 350px;
+        /* Adjust as needed */
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    /* Responsive: stack images on small screens */
+    @media (max-width: 768px) {
+        .three-images-section {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .three-images-section .image-box {
+            width: 90%;
+        }
+    }
+
+    /* ICONS RIGHT SIDE */
+    .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 22px;
+    }
+
+    .nav-icons i {
+        cursor: pointer;
+    }
+
+    .nav-icons i:hover {
+        color: orange;
+    }
+
+    /* PROFILE PIC */
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        .nav-links {
+            display: none;
+        }
+    }
+
+    .filter-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    /* Yellow filter boxes */
+    .filter-box {
+        background: #e9c300;
+        padding: 18px 35px;
+        border-right: 3px dotted #533e00;
+        position: relative;
+    }
+
+    /* Remove dotted line on last */
+    .filter-box:last-of-type {
+        border-right: none;
+    }
+
+    /* Header */
+    .filter-header {
+        background: none;
+        border: none;
+        width: 100%;
+        font-size: 22px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Dropdown hidden initially */
+    .dropdown-list {
+        display: none;
+        margin-top: 18px;
+    }
+
+    .dropdown-list label {
+        display: block;
+        margin: 10px 0;
+        font-size: 18px;
+    }
+
+    /* Submit button inside dropdown */
+    .submit-btn {
+        margin-top: 10px;
+        padding: 5px 18px;
+        font-size: 14px;
+        border-radius: 20px;
+        border: none;
+        background: #ffdd55;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+    /* Explore Now */
+    .explore-now {
+        margin-left: 25px;
+        background: #e9c300;
+        border: none;
+        padding: 18px 35px;
+        font-size: 22px;
+        font-weight: 600;
+        border-radius: 40px;
+        cursor: pointer;
+        box-shadow: 0px 8px 0px #caa806;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        padding: 40px 50px;
+    }
+
+    .product-card {
+        background: #fff;
+        border: 2px solid #ddd;
+        border-radius: 20px;
+        padding: 20px;
+        position: relative;
+        text-align: left;
+        transition: 0.3s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .product-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .heart-icon {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 26px;
+        background: #fff;
+        padding: 6px;
+        border-radius: 50%;
+        color: #f2c800;
+    }
+
+    .price {
+        color: #f08000;
+        font-weight: 600;
+        margin: 10px 0;
+    }
+
+    .btn-row {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    /* SHOP NOW BUTTON */
+    .shop-btn {
+        background: #f7c600;
+        padding: 8px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 12px;
+        width: auto;
+        display: inline-block;
+        /* IMPORTANT */
+        color: black;
+    }
+
+    /* CUSTOMIZE BUTTON */
+    .custom-btn {
+        background: #fff;
+        border: 1px solid #000;
+        padding: 8px 18px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        width: auto;
+        /* IMPORTANT */
+        display: inline-block;
+        /* IMPORTANT */
+        color: black;
+    }
+
+    /* --- MAIN CUSTOMIZATION POPUP --- */
+    .custom-popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+    }
+
+    .popup-box {
+        width: 85%;
+        background: #eac311;
+        border-radius: 15px;
+        padding: 30px;
+        border: 3px dotted black;
+    }
+
+    /* Titles */
+    .popup-title {
+        text-align: center;
+        font-size: 35px;
+        margin-bottom: 25px;
+    }
+
+    /* Form layout */
+    .form-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        width: 30%;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #000;
+        background: #f7d84a;
+    }
+
+    /* Upload Image Box */
+    .upload-box {
+        width: 250px;
+        height: 150px;
+        border: 2px dashed #000;
+        border-radius: 10px;
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+    }
+
+    /* Radio buttons */
+    .radio-row {
+        margin-top: 25px;
+        display: flex;
+        gap: 35px;
+        font-size: 20px;
+    }
+
+    .success-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("images/Frame 427318956.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 999999;
+}
+
+/* black overlay */
+.success-popup::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: 1;
+}
+
+/* center the text */
+.success-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+}
+
+.success-title {
+    color: #ffd000;
+    font-size: 45px;
+    font-weight: 700;
+    text-shadow: 0px 3px 10px black;
+}
+
+.success-sub {
+    color: white;
+    font-size: 35px;
+    text-shadow: 0px 3px 10px black;
+}
+.profile-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.custom-menu {
+    background: #e2b100;
+    border-radius: 5px;
+    padding: 0;
+    min-width: 170px;
+}
+
+.custom-menu .dropdown-item {
+    color: black;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.custom-menu .dropdown-item:hover {
+    background: black;
+    color: yellow;
+}
+
+
+</style>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/Frame 427318985.png" alt="Logo">
+
+            <div class="logo-text">
+                <span class="tag">Vibey GifToy</span>
+            </div>
+        </div>
+
+        <!-- Center: Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Right: Icons -->
+        <div class="nav-icons">
+            <div class="dropdown">
+    <img src="images/Photo by Clem Onojeghuo.png" class="profile-icon" id="profileMenu" data-bs-toggle="dropdown">
+
+    <ul class="dropdown-menu custom-menu" aria-labelledby="profileMenu">
+        <li><a class="dropdown-item" href="personal.html">Account Information</a></li>
+        <li><a class="dropdown-item" href="cart.html">My Order</a></li>
+        <li><a class="dropdown-item" href="track.html">Tracking Order</a></li>
+        <li><a class="dropdown-item" href="password.html">Password Manager</a></li>
+        <li><a class="dropdown-item" href="logout.html">Logout</a></li>
+    </ul>
+</div>
+
+            <a href="wishlist.html">
+    <i class="bi bi-heart"></i>
+</a>
+
+<a href="cart.html">
+    <i class="bi bi-cart"></i>
+</a>
+
+
+
+        </div>
+
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-area">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+    <section class="three-images-section">
+        <div class="image-box">
+            <img src="images/image 48.png" alt="Gift Image 1">
+        </div>
+        <div class="image-box">
+            <img src="images/image 49.png" alt="Gift Image 2">
+        </div>
+        <div class="image-box">
+            <img src="images/image 50.png" alt="Gift Image 3">
+        </div>
+    </section>
+    <div class="container">
+        <h2 class="text-center">Categories</h2>
+        <h2 class="filter-title">Filter section</h2>
+        <section class="filter-section d-flex justify-content-center mb-5">
+
+
+            <div class="filter-wrapper">
+
+                <!-- OCCASION -->
+                <div class="filter-box">
+                    <button class="filter-header">
+                        Occasion
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-list">
+                        <label><input type="radio" name="occasion"> Birthday</label>
+                        <label><input type="radio" name="occasion"> Anniversary</label>
+                        <label><input type="radio" name="occasion"> Wedding</label>
+                        <label><input type="radio" name="occasion"> Engagement</label>
+
+                        <button class="submit-btn">Submit</button>
+                    </div>
+                </div>
+
+                <!-- GIFT TYPE -->
+                <div class="filter-box">
+                    <button class="filter-header">
+                        Gift type
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-list">
+                        <label><input type="radio" name="gift"> Personalized</label>
+                        <label><input type="radio" name="gift"> Home Decor</label>
+                        <label><input type="radio" name="gift"> Tech Gadgets</label>
+                        <label><input type="radio" name="gift"> Toys & Games</label>
+
+                        <button class="submit-btn">Submit</button>
+                    </div>
+                </div>
+
+                <!-- PRICE TYPE -->
+                <div class="filter-box">
+                    <button class="filter-header">
+                        Price type
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-list">
+                        <label><input type="radio" name="price"> Under $10</label>
+                        <label><input type="radio" name="price"> $10 – $25</label>
+                        <label><input type="radio" name="price"> $25 – $50</label>
+                        <label><input type="radio" name="price"> Over $200</label>
+
+                        <button class="submit-btn">Submit</button>
+                    </div>
+                </div>
+
+                <!-- DELIVERY -->
+                <div class="filter-box">
+                    <button class="filter-header">
+                        Delivery
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <div class="dropdown-list">
+                        <label><input type="radio" name="delivery"> Same-Day</label>
+                        <label><input type="radio" name="delivery"> Next-Day</label>
+                        <label><input type="radio" name="delivery"> Scheduled</label>
+                        <label><input type="radio" name="delivery"> Express</label>
+
+                        <button class="submit-btn">Submit</button>
+                    </div>
+                </div>
+
+                <!-- EXPLORE NOW BUTTON -->
+                <!-- <button class="explore-now">Explore now</button> -->
+                 <button class="explore-now" onclick="window.location.href='birthday.html'">
+    Explore now
+</button>
+
+
+            </div>
+        </section>
+
+    </div>
+    <section class="product-grid">
+
+        <!-- CARD 1 -->
+        <div class="product-card">
+            <img src="images/image 10.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>The Picture Cup set</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize1.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="product-card">
+            <img src="images/image 20.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>The Gadget accessories</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize2.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="product-card">
+            <img src="images/image 21.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>The Picture Frame set</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize3.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="product-card">
+            <img src="images/image 22.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>The Subscription set</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize4.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="product-card">
+            <img src="images/image 23.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>Flower Frame Art</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize5.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="product-card">
+            <img src="images/image 24.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>Rose Bouquet Set</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize6.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="product-card">
+            <img src="images/image 25.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>Kids Toy Box</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize7.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 8 -->
+        <div class="product-card">
+            <img src="images/image 26.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>Stationery Set</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize8.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 9 -->
+        <div class="product-card">
+            <img src="images/image 27.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>Mini Gift Decor</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize9.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 10 -->
+        <div class="product-card">
+            <img src="images/image 55.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>Desk Gift Set</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize10.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 11 -->
+        <div class="product-card">
+            <img src="images/image 18.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>Handmade Gift Box</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize11.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+        <!-- CARD 12 -->
+        <div class="product-card">
+            <img src="images/image 19.png" class="product-img">
+            <i class="bi bi-heart heart-icon"></i>
+            <h3>Luxury Pink Set</h3>
+            <p class="price">Rs: 1000 Per Package</p>
+            <div class="btn-row">
+                <a href="cart.html" class="shop-btn">Shop now</a>
+                <!-- <a href="customize12.html" class="custom-btn">Customize</a> -->
+                <button class="custom-btn customize-open-btn">Customize</button>
+
+            </div>
+        </div>
+
+    </section>
+    <!-- CUSTOMIZATION POPUP -->
+    <div class="custom-popup" id="customPopup">
+        <div class="popup-box">
+
+            <h2 class="popup-title">Gift Customization Details Form</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Recipient’s Name</label>
+                    <input type="text">
+                </div>
+                <div class="form-group">
+                    <label>Color choice</label>
+                    <input type="text">
+                </div>
+                <div class="form-group">
+                    <label>Date/month/year</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Fonts style</label>
+                    <input type="text" placeholder="Italic style">
+                </div>
+                <div class="form-group">
+                    <label>Custom Message</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <!-- Upload area -->
+            <div class="upload-box">
+                <i class="bi bi-upload"></i>
+            </div>
+
+            <!-- Yes/No -->
+            <div class="radio-row">
+                <label><input type="radio" name="giftbox"> Yes</label>
+                <label><input type="radio" name="giftbox"> No</label>
+            </div>
+
+            <button class="popup-submit-btn" id="submitCustomize">Submit</button>
+
+        </div>
+    </div>
+
+
+    <!-- SUCCESS POPUP -->
+    <div class="success-popup" id="successPopup">
+        <div class="success-content">
+            <h1 class="success-title">Customization details updated Success</h1>
+            <h2 class="success-sub">Check your Dashboard</h2>
+        </div>
+    </div>
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-logo-box">
+                <img src="images/Frame 427318985.png" alt="Logo" class="footer-logo-img">
+                <h3 class="footer-logo-text">VibeyGifToy</h3>
+            </div>
+
+
+            <!-- CUSTOMER SERVICE -->
+            <div class="footer-column">
+                <h4>Customer service</h4>
+                <a href="#">My Account</a>
+                <a href="#">Checkup</a>
+                <a href="#">FAQ</a>
+                <a href="#">Return</a>
+            </div>
+
+            <!-- COMPANY -->
+            <div class="footer-column">
+                <h4>Company</h4>
+                <a href="#">About us</a>
+                <a href="#">Blogs</a>
+                <a href="#">Contact us</a>
+                <a href="#">Career</a>
+            </div>
+
+            <!-- INFORMATION -->
+            <div class="footer-column">
+                <h4>Our information</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms & Condition</a>
+                <a href="#">Customer Feedback</a>
+            </div>
+
+            <!-- RIGHT CONTACT SECTION -->
+            <div class="footer-contact">
+                <p><strong>Mobile:</strong> 123-456-789</p>
+                <p><strong>Email_</strong> Vibeygif@gmail.com</p>
+                <p><strong>Address :</strong> 12,,north city-001</p>
+
+                <div class="footer-icons">
+                    <i class="bi bi-whatsapp"></i>
+                    <i class="bi bi-facebook"></i>
+                    <i class="bi bi-instagram"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM COPY ROW -->
+        <div class="footer-bottom">
+            <p>© 2025 Giftoy. co. All rights reserved.</p>
+            <a href="#">Terms & Conditions</a> |
+            <a href="#">Privacy Policy</a>
+        </div>
+
+    </footer>
+    <script>
+        document.querySelectorAll(".customize-open-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.getElementById("customPopup").style.display = "flex";
+            });
+        });
+
+        document.getElementById("submitCustomize").addEventListener("click", () => {
+    document.getElementById("customPopup").style.display = "none";
+    document.getElementById("successPopup").style.display = "flex";
+
+    // Close after 3 seconds
+    setTimeout(() => {
+        document.getElementById("successPopup").style.display = "none";
+    }, 3000);
+});
+
+    </script>
+
+    <script>
+        document.querySelectorAll(".filter-header").forEach(header => {
+            header.addEventListener("click", () => {
+                let dropdown = header.nextElementSibling;
+                let icon = header.querySelector("i");
+
+                // Toggle dropdown
+                dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+
+                // Flip icon
+                icon.classList.toggle("bi-chevron-up");
+                icon.classList.toggle("bi-chevron-down");
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

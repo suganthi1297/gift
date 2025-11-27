@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Themes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NAVBAR MAIN */
+    .navbar {
+        width: 100%;
+        background: #fff;
+        padding: 10px 40px;
+        position: relative;
+        /* Important! */
+        display: flex;
+        align-items: center;
+    }
+
+    /* LOGO LEFT */
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    /* Brand name text */
+    .brand {
+        font-size: 22px;
+        font-weight: bold;
+        display: block;
+    }
+
+    /* Vibey GifToy text under logo */
+    .tag {
+        font-size: 16px;
+        font-weight: 500;
+        color: #ff6600;
+        margin-top: -5px;
+        letter-spacing: 1px;
+    }
+
+
+
+    .logo img {
+        width: 100px;
+        height: 100px;
+        animation: blink 1.2s infinite ease-in-out;
+    }
+
+    /* BLINK ANIMATION */
+    @keyframes blink {
+        0% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.3;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    /* CENTER NAV LINKS */
+    .nav-links {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        list-style: none;
+        display: flex;
+        gap: 50px;
+        margin: 0;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #333;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .nav-links a:hover {
+        color: #ff6600;
+    }
+
+
+    /* SEARCH BAR */
+    .search-area {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px 0;
+        background: #fff;
+    }
+
+    .search-area input {
+        width: 350px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    .search-area button {
+        padding: 10px 16px;
+        border: none;
+        background: #ff6600;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .search-area button:hover {
+        background: #e65500;
+    }
+/* ICONS RIGHT SIDE */
+    .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 22px;
+    }
+
+    .nav-icons i {
+        cursor: pointer;
+    }
+
+    .nav-icons i:hover {
+        color: orange;
+    }
+
+    /* PROFILE PIC */
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        .nav-links {
+            display: none;
+        }
+    }
+    .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* PRODUCT BOX */
+        .product-box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .product-box img {
+            width: 110px;
+            height: 110px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* ORDER SUMMARY */
+        .summary-box {
+            width: 260px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 10px;
+            float: left;
+        }
+
+        .summary-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .pay-btn {
+            margin-top: 20px;
+            width: 100%;
+            background: #e2b100;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* IMAGE UNDER SUMMARY */
+        .order-image-box {
+            margin-top: 20px;
+        }
+
+        .order-summary-image {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            display: block;
+            height: 200px;
+        }
+
+        /* PAYMENT ICON SECTION */
+        .payment-icons {
+            margin-left: 300px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .pay-icon img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 5px;
+            border: 2px solid transparent;
+        }
+
+        .pay-icon img:hover {
+            border: 2px solid #e2b100;
+        }
+
+        /* PAYMENT FORM */
+        .payment-box {
+            margin-top: 40px;
+            border: 1px solid #ccc;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            margin-left: auto;
+        }
+
+        .payment-box label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .payment-box input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #aaa;
+            margin-bottom: 20px;
+        }
+
+        .proceed-btn {
+            background: #e2b100;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .payment-logo-right {
+            width: 100px;
+            display: block;
+            margin: 10px auto;
+        }
+        .container{
+            position: relative;
+        }
+        /* SUCCESS BOX */
+.success-box {
+    width: 380px;
+
+    position: absolute;
+    right: 0;             /* FIXED */
+    top: 350px;           /* PERFECT POSITION */
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.7s ease;
+}
+
+.success-image {
+    width: 100%;
+    
+    border-radius: 12px;
+}
+
+/* Success text */
+.success-text {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #00c200;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* SHOW ANIMATION */
+.show-success {
+    opacity: 1;
+    transform: scale(1);
+}
+/* FULL SCREEN SUCCESS POPUP */
+.success-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s ease;
+    z-index: 9999;
+}
+
+/* Show animation */
+.success-popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* MAIN CONTENT BOX */
+.success-content {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    width: 420px;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 0;}
+    100% { transform: scale(1); opacity: 1;}
+}
+
+/* GREEN TICK ICON */
+.tick-icon {
+    width: 90px;
+    margin-bottom: 15px;
+}
+
+/* SUCCESS TITLE */
+.success-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #07c900;
+    margin-bottom: 15px;
+}
+
+/* SUCCESS BIG IMAGE */
+.success-full-image {
+    width: 100%;
+    border-radius: 12px;
+}
+.payment-right {
+    width: 350px;
+    margin-left: auto;
+}
+
+.payment-box {
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 12px;
+    background: white;
+}
+
+
+      </style>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/Frame 427318985.png" alt="Logo">
+
+            <div class="logo-text">
+                <span class="tag">Vibey GifToy</span>
+            </div>
+        </div>
+
+        <!-- Center: Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Right: Icons -->
+        <div class="nav-icons">
+            <div class="dropdown">
+    <img src="images/Photo by Clem Onojeghuo.png" class="profile-img" id="profileMenu" data-bs-toggle="dropdown">
+
+    <ul class="dropdown-menu custom-menu" aria-labelledby="profileMenu">
+        <li><a class="dropdown-item" href="personal.html">Account Information</a></li>
+        <li><a class="dropdown-item" href="cart.html">My Order</a></li>
+        <li><a class="dropdown-item" href="track.html">Tracking Order</a></li>
+        <li><a class="dropdown-item" href="password.html">Password Manager</a></li>
+        <li><a class="dropdown-item" href="logout.html">Logout</a></li>
+    </ul>
+</div>
+
+            <a href="wishlist.html">
+    <i class="bi bi-heart"></i>
+</a>
+
+<a href="cart.html">
+    <i class="bi bi-cart"></i>
+</a>
+
+
+
+        </div>
+
+    </nav>
+    
+    <!-- Search Bar -->
+    <div class="search-area">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+    
+    <div class="container">
+
+    <h2>Payment Selection</h2>
+
+    <!-- PRODUCT BOX -->
+    <div class="product-box">
+        <img src="images/image 57.png" alt="">
+        <div class="product-info">
+            <span>The Picture Frame Set</span>
+            <span>22 August 2025</span>
+            <span style="color:#008000;">₹1000</span>
+        </div>
+    </div>
+
+    <!-- ORDER SUMMARY (LEFT SIDE) -->
+    <div class="summary-box">
+        <div class="summary-title">Order Summary</div>
+
+        <div class="summary-row"><span>Items</span><span>1</span></div>
+        <div class="summary-row"><span>Subtotal</span><span>₹1200</span></div>
+        <div class="summary-row"><span>Shipping</span><span>₹0.00</span></div>
+        <div class="summary-row"><span>Taxes</span><span>₹0.00</span></div>
+        <div class="summary-row"><span>Coupon Discount</span><span>₹200</span></div>
+
+        <div class="total-row"><span>Total</span><span style="color:#008000;">₹1000</span></div>
+
+        <a href="pay.html">
+            <button class="pay-btn">Proceed to pay</button>
+        </a>
+
+
+        <!-- IMAGE UNDER ORDER SUMMARY -->
+        <div class="order-image-box">
+            <img src="images/image 57.png" class="order-summary-image">
+        </div>
+    </div>
+
+    <!-- PAYMENT ICONS (RIGHT SIDE) -->
+    <div class="payment-icons">
+        <div class="pay-icon">
+            <img src="images/image 28.png">
+        </div>
+        <div class="pay-icon">
+            <img src="images/image 29.png">
+        </div>
+        <div class="pay-icon">
+            <img src="images/image 30.png">
+        </div>
+    </div>
+
+  <!-- RIGHT SIDE PAYMENT AREA WRAPPER -->
+<div class="payment-right">
+
+    <!-- PAYMENT FORM -->
+    <div class="payment-box" id="paymentBox">
+        <label>Name:</label>
+        <input type="text" placeholder="Enter your name">
+
+        <label>Enter UPI ID</label>
+        <input type="text" placeholder="example@upi">
+
+        <img src="images/image 28.png" class="payment-logo-right">
+
+        <button class="proceed-btn" onclick="showSuccess()">Proceed</button>
+    </div>
+
+    <!-- SUCCESS MESSAGE BOX -->
+    <div class="payment-box" id="successBox" style="display:none; text-align:center;">
+
+        <img src="giphy.gif" style="width:100px;">
+
+        <h2 style="color:#07c900; font-weight:bold; margin:15px 0;">
+            Payment Successfully done
+        </h2>
+
+        <img src="images/Group 30992.png" style="width:100%; border-radius:12px;">
+    </div>
+
+</div>
+
+
+
+</div>
+<footer class="footer">
+
+    <div class="footer-container">
+
+       <div class="footer-logo-box">
+    <img src="images/Frame 427318985.png" alt="Logo" class="footer-logo-img">
+    <h3 class="footer-logo-text">VibeyGifToy</h3>
+</div>
+
+
+        <!-- CUSTOMER SERVICE -->
+        <div class="footer-column">
+            <h4>Customer service</h4>
+            <a href="#">My Account</a>
+            <a href="#">Checkup</a>
+            <a href="#">FAQ</a>
+            <a href="#">Return</a>
+        </div>
+
+        <!-- COMPANY -->
+        <div class="footer-column">
+            <h4>Company</h4>
+            <a href="#">About us</a>
+            <a href="#">Blogs</a>
+            <a href="#">Contact us</a>
+            <a href="#">Career</a>
+        </div>
+
+        <!-- INFORMATION -->
+        <div class="footer-column">
+            <h4>Our information</h4>
+            <a href="#">Privacy</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Customer Feedback</a>
+        </div>
+
+        <!-- RIGHT CONTACT SECTION -->
+        <div class="footer-contact">
+            <p><strong>Mobile:</strong> 123-456-789</p>
+            <p><strong>Email_</strong> Vibeygif@gmail.com</p>
+            <p><strong>Address :</strong> 12,,north city-001</p>
+
+            <div class="footer-icons">
+                <i class="bi bi-whatsapp"></i>
+                <i class="bi bi-facebook"></i>
+                <i class="bi bi-instagram"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM COPY ROW -->
+    <div class="footer-bottom">
+        <p>© 2025 Giftoy. co. All rights reserved.</p>
+        <a href="#">Terms & Conditions</a> |
+        <a href="#">Privacy Policy</a>
+    </div>
+
+</footer>
+<script>
+function showSuccess() {
+    // hide payment form
+    document.getElementById("paymentBox").style.display = "none";
+
+    // show success message
+    document.getElementById("successBox").style.display = "block";
+
+    // redirect after 3 seconds
+    setTimeout(() => {
+        window.location.href = "track.html"; // ← your track order page
+    }, 3000); // 3000 ms = 3 seconds
+}
+</script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
